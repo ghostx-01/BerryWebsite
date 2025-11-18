@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BerryChats</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #ece5dd;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    margin: auto;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+/* HEADER */
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* CHAT AREA */
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    background: #e5ddd5;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* MESSAGE BUBBLES */
+.msg {
+    max-width: 75%;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.user {
+    align-self: flex-end;
+    background: #dcf8c6;
+}
+
+.bot {
+    align-self: flex-start;
+    background: white;
+    border: 1px solid #ccc;
+}
+
+/* INPUT AREA */
+.send-area {
+    display: flex;
+    padding: 10px;
+    background: #f0f0f0;
+}
+
+.send-area input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.send-area button {
+    padding: 10px 20px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 20px;
+    background: #075e54;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">BerryChats</div>
+
+    <div class="chat-area" id="chatArea">
+        <!-- Messages will appear here -->
+    </div>
+
+    <div class="send-area">
+        <input type="text" id="msgInput" placeholder="Type a message...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+
+</div>
+
+<script>
+// SEND MESSAGE
+function sendMsg() {
+    let msg = document.getElementById("msgInput").value.trim();
+    if (msg === "") return;
+
+    // Add user message
+    addMsg("user", msg);
+
+    // Clear input
+    document.getElementById("msgInput").value = "";
+
+    // BOT reply after 600ms
+    setTimeout(() => {
+        let reply = botReply(msg);
+        addMsg("bot", reply);
+    }, 600);
+}
+
+// ADD MESSAGE TO CHAT
+function addMsg(type, text) {
+    let chatArea = document.getElementById("chatArea");
+    let bubble = document.createElement("div");
+    bubble.classList.add("msg", type);
+    bubble.textContent = text;
+    chatArea.appendChild(bubble);
+
+    // Auto scroll to bottom
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+// BOT AI LOGIC
+function botReply(msg) {
+    msg = msg.toLowerCase();
+
+    if (msg.includes("hello")) return "Hello! Welcome to BerryChats 😊";
+    if (msg.includes("how are you")) return "I'm good. How can I assist you today?";
+    if (msg.includes("help")) return "Tell me anything you want to know!";
+    if (msg.includes("who are you")) return "I am the BerryChats AI assistant.";
+    if (msg.includes("berry")) return "BerryChats is the official chat system for you 😎";
+
+    return "I'm not sure I understand, but I'm still learning!";
+}
+
+// ENTER KEY SEND
+document.getElementById("msgInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMsg();
+});
+</script>
+
+</body>
+  </html>
